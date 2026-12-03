@@ -95,6 +95,7 @@ int select_diff()
     set_diffs_rows();
     mousemask(ALL_MOUSE_EVENTS | REPORT_MOUSE_POSITION, &oldmask);
     printf("\033[?1003h\n"); // terminal reports mouse events
+    fflush(stdout);
     printable = !print_diff_menu();
     while ((ch = getch()))
     {
@@ -133,6 +134,7 @@ int select_diff()
             break;
     }
     printf("\033[?1003l\n"); // disable terminal reporting
+    fflush(stdout);
     mousemask(oldmask, NULL);
 
     return selected;
@@ -171,6 +173,7 @@ int print_diff_menu()
         strappend(LINE_H);
     strappend(ARC3 "\n\r");
     printf("%s", buffer);
+    fflush(stdout);
     offset = 0;
 
     // difficulties

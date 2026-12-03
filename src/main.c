@@ -6,21 +6,22 @@
 #include <locale.h>
 #include <signal.h>
 #include <unistd.h>
+#include <stdlib.h>
+#include <stdio.h>
 #include "difficulty.h"
 #include "board.h"
 #include "minesweeper.h"
-#include "history.h"
 
+static void signals_init();
 static void ncurses_init();
-static void cleanup(int signo);
+static void cleanup();
+static void sig_handler(int signo);
 
 int main(void)
 {
     int diff, choice;
 
-    for (int i = 1; i <= 3; ++i)
-        signal(i, cleanup); // SIGHUP; SIGNINT; SIGQUIT
-    setlocale(LC_ALL, "");
+    signals_init();
     ncurses_init();
     do
     {
@@ -32,13 +33,23 @@ int main(void)
             free_board();
         }
     } while (choice == 'n');
-    cleanup(0);
 
     return 0;
 }
 
+static void signals_init()
+{
+    signal(SIGHUP, sig_handler);
+    signal(SIGINT, sig_handler);
+    signal(SIGQUIT, sig_handler);
+    signal(SIGABRT, sig_handler);
+    signal(SIGTERM, sig_handler);
+    atexit(cleanup);
+}
+
 static void ncurses_init()
 {
+    setlocale(LC_ALL, "");
     initscr();
     raw();
     noecho();
@@ -47,17 +58,24 @@ static void ncurses_init()
     mousemask(ALL_MOUSE_EVENTS, NULL);
     mouseinterval(1);
     keypad(stdscr, TRUE);
-    use_default_colors();
-    start_color();
-    for (int i = 0; i < 8; ++i)
-        init_pair(i, i, -1);
+    if(has_colors())
+    {
+        start_color();
+        use_default_colors();
+        for (int i = 1; i < 8; ++i)
+            init_pair(i, i, -1);
+    }
 }
 
-static void cleanup(int signo)
+static void cleanup()
 {
-    if (signo) remove_history();
     endwin();
     printf("\033[0 q"); // reset cursor default style
     fflush(stdout);
-    if (signo) _exit(signo);
+}
+
+static void sig_handler(int signo)
+{
+    cleanup();
+    _exit(128 + signo);
 }
