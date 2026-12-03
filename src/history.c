@@ -2,168 +2,149 @@
  * @file history.c
  * @author Ivano Izzo
  */
-#define _POSIX_C_SOURCE 200809L
 #include <stdio.h>
 #include <stdlib.h>
-#include <unistd.h>
 #include <ncurses.h>
 #include <string.h>
 #include <ctype.h>
+#include <stdbool.h>
 #include "history.h"
-#include "string-builder.h"
 #include "board.h"
 #include "symbols.h"
 
-static FILE *history;
-static char filename[] = ".history.XXXXXX";
-static int pages = 0;
+struct Page {
+    page_t prev;
+    char *text;
+    page_t next;
+};
+struct Book {
+    page_t first;
+    page_t last;
+};
+
+static book_t history = NULL;
 
 /**
- * @brief prints memory allocation error to stderr
- * @param msg the message to print
- * @param line the line where the error occourred
+ * @brief prints an error message to stderr
+ * @param msg the message
+ * @param line the line where the error occurred
  */
-static void printerr(char *msg, int line);
+static void printerr(const char *msg, int line);
 
 /**
- * @brief prints the last game's history
- * @param buffer the string to print
+ * @brief prints one of the last game's board states
+ * @param page the state page to print
+ * @return true if printable; false otherwise
  */
-static void print_history(char *buffer);
+static bool print_page(page_t page);
 
 /**
- * @return an unique history file
+ * @return a new history book
  */
-static FILE *create_history()
+static book_t hist_new()
 {
-    FILE *f;
-    int fd;
+    book_t h = calloc(1, sizeof(struct Book));
 
-    if (!(f = fdopen((fd = mkstemp(filename)), "rx")))
-    {
-        close(fd);
-        printerr("Failed to create history file\n", __LINE__ - 1);
-    }
-    return f;
+    if (!h)
+        printerr("Failed to allocate history", __LINE__ - 3);
+
+    return h;
 }
 
-/**
- * @brief opens the history file
- * @param mode the mode to open it in
- */
-static void open_history(char *mode)
+void hist_append(const char *text)
 {
+    page_t n = malloc(sizeof *n);
+    if (!n)
+        printerr("Failed to append", __LINE__ - 2);
     if (!history)
-        history = create_history();
-    history = fopen(filename, mode);
+        history = hist_new();
+    n->prev = history->last;
+    n->next = NULL;
+    n->text = malloc(strlen(text) + 1);
+    if (!n->text)
+        printerr("Failed to append", __LINE__ - 2);
+    strcpy(n->text, text);
+    if (history->last)
+        history->last->next = n;
+    else
+        history->first = n;
+    history->last = n;
 }
 
-void update_history()
+void hist_free()
 {
-    open_history("a");
-    fprintf(history, "%s\n!!!\n", buffer);
-    fclose(history);
-    pages++;
-}
+    if(!history)
+        return;
 
-void clear_history()
-{
-    open_history("w");
-    fclose(history);
-}
+    page_t page = history->first, next;
 
-int show_history()
-{
-    int ch = 0, page = 0;
-    char line[board.width * 8];
-    char hist_buffer[sizeof(line) * board.height];
-    long cursor[pages + 1];
-
-    hist_buffer[0] = '\0';
-    open_history("r");
-    cursor[0] = 0;
-
-    while (fgets(line, sizeof(line), history))
+    while(page)
     {
-        if (strcmp(line, "!!!\n") != 0)
-            strcat(hist_buffer, line);
-        else
-        {
-            cursor[++page] = ftell(history);
-            print_history(hist_buffer);
-
-            while ((ch = getch()))
-            {
-                if (ch >= 0 && ch <= 255)
-                    ch = tolower(ch);
-                if (ch == 'q' || ch == 'n' || ch == 'r')
-                {
-                    hist_buffer[0] = '\0';
-                    remove_history();
-                    return ch;
-                }
-                if (ch == 'h' || ch == KEY_RIGHT)
-                {
-                    if (page == pages)
-                    {
-                        mvprintw(board.height - 1, board.width / 2 + 2, "  ");
-                        continue;
-                    }
-                    else
-                        break;
-                }
-                else if (ch == KEY_LEFT)
-                {
-                    if (page >= 2)
-                    {
-                        page -= 2;
-                        fseek(history, cursor[page], SEEK_SET);
-                        break;
-                    }
-                    else
-                    {
-                        mvprintw(board.height - 1, board.width / 2 - 3, "  ");
-                        continue;
-                    }
-                }
-                else if (ch == KEY_RESIZE)
-                    print_history(hist_buffer);
-            }
-            hist_buffer[0] = '\0';
-        }
+        next = page->next;
+        free(page->text);
+        free(page);
+        page = next;
     }
-    fclose(history);
-    remove_history();
+    free(history);
+    history = NULL;
+}
+
+int hist_show()
+{
+    if (!history || !history->first)
+        return 'q';
+    
+    int ch;
+    page_t page = history->first;
+
+    print_page(page);
+    while ((ch = getch()) != ERR)
+    {
+        if (ch >= 0 && ch < 256)
+            ch = tolower(ch);
+        if (ch == 'q' || ch == 'n' || ch == 'r')
+            break;
+        if ((ch == 'h' || ch == KEY_RIGHT) && page->next)
+        {
+            page = page->next;
+            print_page(page);
+        }
+        else if (ch == KEY_LEFT && page->prev)
+        {
+            page = page->prev;
+            print_page(page);
+        }
+        else if (ch == KEY_RESIZE)
+            print_page(page);
+    }
+    hist_free();
 
     return ch;
 }
 
-static void print_history(char *buffer)
+static bool print_page(page_t page)
 {
-    if (is_printable(board.height, board.width))
-    {
-        clear();
-        refresh();
-        printf("%s", buffer);
-        print_results();
-        attron(A_BOLD);
-        mvprintw(board.height - 1, board.width / 2 - 3, "%s%s %s %s%s", LEFT_H, LINE_H, LINE_V, LINE_H, RIGHT_H);
-        attroff(A_BOLD);
-    }
+    if (!is_printable(board.height, board.width))
+        return false;
+    clear();
+    refresh();
+    printf("%s", page->text);
+    fflush(stdout);
+    print_results();
+    attron(A_BOLD);
+    if (page->prev)
+        mvprintw(board.height - 1, board.width / 2 - 3, "%s%s", LEFT_H, LINE_H);
+    mvprintw(board.height - 1, board.width / 2, "%s", LINE_V);
+    if (page->next)
+        mvprintw(board.height - 1, board.width / 2 + 2, "%s%s", LINE_H, RIGHT_H);
+    attroff(A_BOLD);
+    return true;
 }
 
-int remove_history()
-{
-    int r;
 
-    if ((r = remove(filename)) == -1)
-        fprintf(stderr, "%s:%d: Couldn't remove the \"%s\" file\n", __FILE__, __LINE__ - 1, filename);
-    pages = 0;
-    return r;
-}
-
-static void printerr(char *msg, int line)
+static void printerr(const char *msg, int line)
 {
-    fprintf(stderr, "%s:%d: %s", __FILE__, line, msg);
+    endwin();
+    fprintf(stderr, "%s:%d: %s\n", __FILE__, line, msg);
     exit(EXIT_FAILURE);
 }

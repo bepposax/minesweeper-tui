@@ -112,7 +112,7 @@ int game_loop()
         game_over = false;
 
         strfree();
-        clear_history();
+        hist_free();
 #ifdef TEST
         init_test_board();
 #endif
@@ -170,7 +170,7 @@ int game_loop()
             if ((ch = tolower(ch)) == 'n' || ch == 'q')
             {
                 strfree();
-                remove_history();
+                hist_free();
                 timer_stop();
                 offset = 0;
 
@@ -183,7 +183,7 @@ int game_loop()
                 mines_left = board.mines;
                 reset_board();
                 strfree();
-                clear_history();
+                hist_free();
                 timer_stop();
                 timer_reset();
 #ifdef TEST
@@ -197,7 +197,7 @@ int game_loop()
         timer_stop();
         while ((ch = tolower(getch())) != 'q' && ch != 'n' && ch != 'r')
         {
-            if (ch == 'h' && ((ch = show_history()) == 'q' || ch == 'n' || ch == 'r'))
+            if (ch == 'h' && ((ch = hist_show()) == 'q' || ch == 'n' || ch == 'r'))
                 break;
             if (ch == KEY_RESIZE)
                 print_board(true);
@@ -207,14 +207,14 @@ int game_loop()
             restart = true;
             reset_board();
             strfree();
-            clear_history();
+            hist_free();
             timer_stop();
             timer_reset();
         }
     } while (ch == 'r');
     timer_stop();
     strfree();
-    remove_history();
+    hist_free();
     offset = 0;
 
     return ch;

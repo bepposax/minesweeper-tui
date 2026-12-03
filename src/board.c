@@ -240,6 +240,7 @@ void print_board(bool resizing)
     if (resizing && buffer)
     {
         printf("%s", buffer);
+        fflush(stdout);
         print_time();
         print_results();
         return;
@@ -324,7 +325,8 @@ void print_board(bool resizing)
     if (game_over)
         print_results();
     printf("%s", buffer);
-    update_history();
+    fflush(stdout);
+    hist_append(buffer);
 
     // time bottom
     print_time();
@@ -343,6 +345,7 @@ void print_results()
         mvprintw(res.row, res.col + 19, "%s", lines_h);
         mvprintw(res.row + 1, res.col, "Moves:");
         snprintf(s, 10, "%d/%d", uncovered_cells, goal);
+        fflush(stdout);
         mvprintw(res.row + 2, res.col, "Uncovered cells:");
         mvprintw(res.row + 3, res.col, "Remaining cells:");
         mvprintw(res.row + 4, res.col, "Mines left:");

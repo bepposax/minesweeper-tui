@@ -5,27 +5,25 @@
 #ifndef HISTORY_H
 #define HISTORY_H
 
-/**
- * @brief appends the string to a file
- */
-void update_history();
+typedef struct Page *page_t;
+typedef struct Book *book_t;
 
 /**
- * @brief clears the saved history
+ * @brief appends a board state (page) in the history book
+ * @param text the board state as text
  */
-void clear_history();
+void hist_append(const char *text);
 
 /**
- * @brief prints the game history move by move, every time 'h' is pressed
+ * @brief frees the saved history book
+ */
+void hist_free();
+
+/**
+ * @brief prints the game history move by move, 
+ * every time 'h' or arrow keys are pressed
  * @return the user's input: 'q' to quit, 'r' to restart, 'n' for a new game
  */
-int show_history();
-
-/**
- * @brief removes the history file before exiting the program
- * @return 0 if successfull, -1 otherwise
- * @see remove()
- */
-int remove_history();
+int hist_show();
 
 #endif
