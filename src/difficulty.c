@@ -8,6 +8,7 @@
 #include "difficulty.h"
 #include "string-builder.h"
 #include "symbols.h"
+#include "utils.h"
 
 typedef struct diff
 {
@@ -70,8 +71,6 @@ static inline void init_semilenghts()
         semilen[i] = (int)strlen(diffs[i].name) / 2;
 }
 
-static inline int abs(int x) { return x < 0 ? -x : x; }
-
 /**
  * @brief mvprintw with color
  * @param color the color to use
@@ -94,8 +93,7 @@ int select_diff()
     init_semilenghts();
     set_diffs_rows();
     mousemask(ALL_MOUSE_EVENTS | REPORT_MOUSE_POSITION, &oldmask);
-    printf("\033[?1003h\n"); // terminal reports mouse events
-    fflush(stdout);
+    term_report_mouse_position(1);
     printable = !print_diff_menu();
     while ((ch = getch()))
     {
@@ -133,8 +131,7 @@ int select_diff()
         if (selected)
             break;
     }
-    printf("\033[?1003l\n"); // disable terminal reporting
-    fflush(stdout);
+    term_report_mouse_position(0);
     mousemask(oldmask, NULL);
 
     return selected;
