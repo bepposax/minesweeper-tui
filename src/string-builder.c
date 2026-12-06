@@ -8,18 +8,12 @@
 #include <string.h>
 #include "string-builder.h"
 #include "board.h"
+#include "utils.h"
 
 char *buffer;
 long unsigned int offset;
 static size_t allocated;
 extern int side;
-
-/**
- * @brief prints memory allocation error to stderr
- * @param msg the message to print
- * @param line the line where the error occourred
- */
-static void printerr(char *msg, int line);
 
 /**
  * @brief allocates the string
@@ -36,7 +30,7 @@ int strappend(const char *fmt, ...)
     va_start(args, fmt);
     if (offset + strlen(fmt) > allocated)
         if (!(buffer = (char *)realloc(buffer, allocated *= 2)))
-            printerr("Failed to allocate memory\n", __LINE__ - 1);
+            REPORT_AND_EXIT("Failed to allocate memory");
     res = vsprintf(buffer + offset, fmt, args);
     va_end(args);
     offset += res;
@@ -59,11 +53,6 @@ static void strinit()
 
     allocated = ((board.rows && board.cols) ? board.rows * board.cols : side * side) * multiplier;
     if (!(buffer = (char *)malloc(allocated)))
-        printerr("Failed to allocate memory\n", __LINE__ - 1);
+        REPORT_AND_EXIT("Failed to allocate memory");
 }
 
-static void printerr(char *msg, int line)
-{
-    fprintf(stderr, "%s:%d: %s", __FILE__, line, msg);
-    exit(EXIT_FAILURE);
-}

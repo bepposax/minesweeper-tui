@@ -11,6 +11,7 @@
 #include "history.h"
 #include "board.h"
 #include "symbols.h"
+#include "utils.h"
 
 struct Page {
     page_t prev;
@@ -23,13 +24,6 @@ struct Book {
 };
 
 static book_t history = NULL;
-
-/**
- * @brief prints an error message to stderr
- * @param msg the message
- * @param line the line where the error occurred
- */
-static void printerr(const char *msg, int line);
 
 /**
  * @brief prints one of the last game's board states
@@ -46,7 +40,7 @@ static book_t hist_new()
     book_t h = calloc(1, sizeof(struct Book));
 
     if (!h)
-        printerr("Failed to allocate history", __LINE__ - 3);
+        REPORT_AND_EXIT("Failed to allocate history");
 
     return h;
 }
@@ -55,14 +49,14 @@ void hist_append(const char *text)
 {
     page_t n = malloc(sizeof *n);
     if (!n)
-        printerr("Failed to append", __LINE__ - 2);
+        REPORT_AND_EXIT("Failed to append");
     if (!history)
         history = hist_new();
     n->prev = history->last;
     n->next = NULL;
     n->text = malloc(strlen(text) + 1);
     if (!n->text)
-        printerr("Failed to append", __LINE__ - 2);
+        REPORT_AND_EXIT("Failed to append");
     strcpy(n->text, text);
     if (history->last)
         history->last->next = n;
@@ -139,12 +133,4 @@ static bool print_page(page_t page)
         mvprintw(board.height - 1, board.width / 2 + 2, "%s%s", LINE_H, RIGHT_H);
     attroff(A_BOLD);
     return true;
-}
-
-
-static void printerr(const char *msg, int line)
-{
-    endwin();
-    fprintf(stderr, "%s:%d: %s\n", __FILE__, line, msg);
-    exit(EXIT_FAILURE);
 }

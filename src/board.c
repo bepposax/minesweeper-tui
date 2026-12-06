@@ -13,6 +13,7 @@
 #include "history.h"
 #include "symbols.h"
 #include "timer.h"
+#include "utils.h"
 
 board_t board;
 
@@ -62,12 +63,6 @@ static bool printable_results()
 }
 
 /**
- * @brief prints memory allocation error to stderr
- * @param line the line where the error occourred
- */
-static void printerr(char *msg, int line);
-
-/**
  * @brief asks the user for custom input
  * @param prompt the user prompt
  * @return the user's input
@@ -115,9 +110,9 @@ void create_board(int diff)
     board.rows = board.cols = board.mines = 0;
 
     if (!(f = fopen(".testing/board.txt", "r")))
-        printerr("Can't open file", __LINE__ - 1);
+        REPORT_AND_EXIT("Can't open file");
     if (!(board.cols = strlen(fgets(s, COLS, f)) / 2))
-        printerr("fgets error", __LINE__ - 1);
+        REPORT_AND_EXIT("fgets error");
     board.rows++;
     while (fgets(s, COLS, f))
         board.rows++;
@@ -127,10 +122,10 @@ void create_board(int diff)
     board.width = board.cols * 2 + 3;
 
     if (!(board.cells = (cell_t **)calloc(board.rows, sizeof(cell_t *))))
-        printerr("Failed to allocate memory", __LINE__ - 1);
+        REPORT_AND_EXIT("Failed to allocate memory");
     for (int i = 0; i < board.rows; i++)
         if (!(board.cells[i] = (cell_t *)calloc(board.cols, sizeof(cell_t))))
-            printerr("Failed to allocate memory", __LINE__ - 1);
+            REPORT_AND_EXIT("Failed to allocate memory");
 }
 
 static int customize(char *prompt)
@@ -176,12 +171,6 @@ static int customize(char *prompt)
     } while (choice < 1 || choice > limit);
 
     return choice;
-}
-
-static void printerr(char *msg, int line)
-{
-    fprintf(stderr, "%s:%d: Error: %s\n", __FILE__, line, msg);
-    exit(EXIT_FAILURE);
 }
 
 void reset_board()

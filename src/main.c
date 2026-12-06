@@ -11,6 +11,7 @@
 #include "difficulty.h"
 #include "board.h"
 #include "minesweeper.h"
+#include "utils.h"
 
 static void signals_init();
 static void ncurses_init();
@@ -70,8 +71,7 @@ static void ncurses_init()
 static void cleanup()
 {
     endwin();
-    printf("\033[0 q"); // reset cursor default style
-    fflush(stdout);
+    term_reset_cursor();
 }
 
 static void sig_handler(int signo)
