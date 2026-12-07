@@ -26,7 +26,7 @@
 #define DOWN      "\u2B63"    // ⭣
 #define LEFT      "\u2B60"    // ⭠
 #define RIGHT     "\u2B62"    // ⭢
-#define LEFT_H    "\u25C0"    // ◀
-#define RIGHT_H   "\u25B6"    // ▶
+#define ARROW_L   "\u25C0"    // ◀
+#define ARROW_R   "\u25B6"    // ▶
 
 #endif
