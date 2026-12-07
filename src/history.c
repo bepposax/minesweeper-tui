@@ -126,7 +126,9 @@ static bool print_page(page_t page)
 
     int len = snprintf(NULL, 0, "%d/%d", page->number, history->npages - 1);
     char *index = malloc(len + 1);
-    int index_col = (board.width - len) / 2 + !(len % 2);
+    int index_col = (board.width - len) / 2 + !(len % 2),
+        border_start = index_col - 4, 
+        border_end = border_start + len + 7;
 
     if (!index)
         REPORT_AND_EXIT("Failed to allocate memory");
@@ -139,11 +141,17 @@ static bool print_page(page_t page)
     print_results();
 
     attron(A_BOLD);
+    mvprintw(board.height - 2, border_start, ARC1);
     if (page->prev)
-        mvprintw(board.height - 1, index_col - 2, "%s", ARROW_L);
-    mvprintw(board.height - 1, index_col, "%s", index);
+        printw(" %s", ARROW_L);
+    mvprintw(board.height - 2, index_col, "%s", index);
     if (page->next)
-        mvprintw(board.height - 1, index_col + len + 1, "%s", ARROW_R);
+        printw(" %s", ARROW_R);
+    mvprintw(board.height - 2, border_end, ARC0);
+    mvprintw(board.height - 1, border_start, ARC2);
+    for (int i = border_start; i < border_end; ++i)
+        printw("%s", LINE_H);
+    mvprintw(board.height - 1, border_end, ARC3);
     attroff(A_BOLD);
 
     free(index);
