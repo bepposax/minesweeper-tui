@@ -17,10 +17,12 @@ struct Page {
     page_t prev;
     char *text;
     page_t next;
+    int number;
 };
 struct Book {
     page_t first;
     page_t last;
+    int npages;
 };
 
 static book_t history = NULL;
@@ -47,22 +49,23 @@ static book_t hist_new()
 
 void hist_append(const char *text)
 {
-    page_t n = malloc(sizeof *n);
-    if (!n)
+    page_t new_page = malloc(sizeof *new_page);
+    if (!new_page)
         REPORT_AND_EXIT("Failed to append");
     if (!history)
         history = hist_new();
-    n->prev = history->last;
-    n->next = NULL;
-    n->text = malloc(strlen(text) + 1);
-    if (!n->text)
+    new_page->number = history->npages++;
+    new_page->prev = history->last;
+    new_page->next = NULL;
+    new_page->text = malloc(strlen(text) + 1);
+    if (!new_page->text)
         REPORT_AND_EXIT("Failed to append");
-    strcpy(n->text, text);
+    strcpy(new_page->text, text);
     if (history->last)
-        history->last->next = n;
+        history->last->next = new_page;
     else
-        history->first = n;
-    history->last = n;
+        history->first = new_page;
+    history->last = new_page;
 }
 
 void hist_free()
@@ -120,17 +123,30 @@ static bool print_page(page_t page)
 {
     if (!is_printable(board.height, board.width))
         return false;
+
+    int len = snprintf(NULL, 0, "%d/%d", page->number, history->npages - 1);
+    char *index = malloc(len + 1);
+    int index_col = (board.width - len) / 2 + !(len % 2);
+
+    if (!index)
+        REPORT_AND_EXIT("Failed to allocate memory");
+    sprintf(index, "%d/%d", page->number, history->npages - 1);
+    
     clear();
     refresh();
     printf("%s", page->text);
     fflush(stdout);
     print_results();
+
     attron(A_BOLD);
     if (page->prev)
-        mvprintw(board.height - 1, board.width / 2 - 3, "%s%s", LEFT_H, LINE_H);
-    mvprintw(board.height - 1, board.width / 2, "%s", LINE_V);
+        mvprintw(board.height - 1, index_col - 2, "%s", ARROW_L);
+    mvprintw(board.height - 1, index_col, "%s", index);
     if (page->next)
-        mvprintw(board.height - 1, board.width / 2 + 2, "%s%s", LINE_H, RIGHT_H);
+        mvprintw(board.height - 1, index_col + len + 1, "%s", ARROW_R);
     attroff(A_BOLD);
+
+    free(index);
+
     return true;
 }
