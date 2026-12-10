@@ -1,6 +1,6 @@
 # Minesweeper-TUI
 
-Minesweeper-TUI is a command-line implementation of the [Minesweeper](https://en.wikipedia.org/wiki/Minesweeper_(video_game) "Minesweeper (video game) - Wikipedia") game in C.
+Minesweeper-TUI is a terminal-based [Minesweeper](https://en.wikipedia.org/wiki/Minesweeper_(video_game) "Minesweeper (video game) - Wikipedia") in C with ncurses, mouse support and move replay.
 
 <img src="https://github.com/user-attachments/assets/06e40d84-5147-4fb6-85cf-143da5470c36" alt="menu" style="max-height:333; width:auto;">&emsp;
 <img src="https://github.com/user-attachments/assets/c2f42ab5-c1b6-4b62-841c-4c2751e78a5c" alt="game" style="max-height:333; width:auto;">
@@ -37,7 +37,7 @@ Minesweeper-TUI is a command-line implementation of the [Minesweeper](https://en
 > ```
 >
 > See [Compiling ↴](#compiling)
-</details>
+> </details>
 
 ### Compiling
 
@@ -91,47 +91,47 @@ Minesweeper-TUI is a command-line implementation of the [Minesweeper](https://en
 
 <table>
   <tr>
-    <th rowspan="2">🖱️ <kbd>Left</th>
+    <th rowspan="2">🖱️ <kbd>Left</kbd></th>
       <td>uncover an undiscovered cell ( <b>■</b> )</td>
       <tr>
         <td>clear around a numbered cell ( <b>2</b> ) if all its adjacent mines are flagged</td>
       </tr>
   </tr>
   <tr>
-    <th>🖱️ <kbd>Right</th>
+    <th>🖱️ <kbd>Right</kbd></th>
     <td>flag ( <b>⚑</b> ) an undiscovered cell as a mine spot</td>
   </tr>
   <tr>
-    <th>🖱️ <kbd>Middle</th>
+    <th>🖱️ <kbd>Middle</kbd></th>
     <td>mark ( <b>?</b> ) an undiscovered cell as a possible mine spot</td>
   </tr>
   <tr>
-    <th><kbd>H</th>
+    <th><kbd>H</kbd></th>
     <td>look at the history of the last played game</td>
   </tr>
   <tr>
-    <th><kbd>R</th>
+    <th><kbd>R</kbd></th>
     <td>restart the current game</td>
   </tr>
   <tr>
-    <th><kbd>N</th>
+    <th><kbd>N</kbd></th>
     <td>start a new game</td>
   </tr>
   <tr>
-    <th><kbd>Q</th>
+    <th><kbd>Q</kbd></th>
     <td>quit the game / exit the program</td>
   </tr>
 </table>
 
 ## Notes
 
-- *This program has been tested on Windows Subsystem for Linux (WSL) with GCC installed. Compatibility with other systems may vary.*  
+- *Requires a POSIX system (Linux, macOS, BSD, WSL). Tested on Linux, macOS and WSL.*  
 - *To ensure proper rendering of the game board, it's recommended to use a monospace font that supports the Unicode symbols used by the game.*
 
 Feel free to modify the code and customize the game according to your preferences.
 
 ---
 
-[![Creative Commons License](https://i.creativecommons.org/l/by-nc/4.0/88x31.png)](http://creativecommons.org/licenses/by-nc/4.0/)  
-© 2023-2024 Ivano Izzo  
-This work is licensed under a [Creative Commons Attribution-NonCommercial 4.0 International License](http://creativecommons.org/licenses/by-nc/4.0/).
+<a href="https://polyformproject.org/licenses/noncommercial/1.0.0"><img src="https://polyformproject.org/noncommercial.png" alt="PolyForm Noncommercial License 1.0.0" height="60"></a>  
+© 2023-2026 Ivano Izzo  
+This work is licensed under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0).  
