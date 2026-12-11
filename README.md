@@ -5,43 +5,33 @@ Minesweeper-TUI is a terminal-based [Minesweeper](https://en.wikipedia.org/wiki/
 <img src="https://github.com/user-attachments/assets/06e40d84-5147-4fb6-85cf-143da5470c36" alt="menu" style="max-height:333; width:auto;">&emsp;
 <img src="https://github.com/user-attachments/assets/c2f42ab5-c1b6-4b62-841c-4c2751e78a5c" alt="game" style="max-height:333; width:auto;">
 
-## Instructions
-
-### Running
-1. Clone the repository
-    ```bash
-    git clone https://github.com/bepposax/minesweeper-tui && cd minesweeper-tui
-    ```
-    Or [download the executable](https://github.com/bepposax/minesweeper-tui/releases/)
+## Play
+1. Download the executable from the [latest release](https://github.com/bepposax/minesweeper-tui/releases/latest) page
 2. Run the executable
     ```bash
     ./minesweeper
     ```
+*No compiling or external libraries needed*
+
 > [!NOTE]
-> <details><summary>Doesn't run?</summary>
-> The prebuilt executable may not work on all distros due to different or missing library versions:
+> The prebuilt executable is for **Linux** (x86_64) only.  
+> - **macOS** or **ARM** users: [build from source ↴](#build-from-source)
+> - **Windows** users: use WSL
+>
+> <details>
 >
 > ```console
-> $ ldd minesweeper
->       linux-vdso.so.1 (0x00007a6cbe1a1000)
->       libncursesw.so.6 => /lib/x86_64-linux-gnu/libncursesw.so.6 (0x00007a6cbe153000)
->       libtinfo.so.6 => /lib/x86_64-linux-gnu/libtinfo.so.6 (0x00007a6cbe11d000)
->       libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007a6cbdf29000)
->       /lib64/ld-linux-x86-64.so.2 (0x00007a6cbe1a3000)
+> $ file minesweeper
+> minesweeper: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), static-pie linked, BuildID[sha1]=f0f879c0ec12aff55047b31a9dc966d3b22e5741, with debug_info, not stripped
 > ```
-> 
-> If it doesn't, recompile it with:
->
-> ```bash
-> make clean && make
-> ```
->
-> See [Compiling ↴](#compiling)
 > </details>
 
-### Compiling
+## Build from source
 
 1. Clone the repository
+    ```bash
+    git clone https://github.com/bepposax/minesweeper-tui && cd minesweeper-tui
+    ```
 2. Make sure you have the necessary requirements installed on your system:
    - [Make](https://www.gnu.org/software/make/ "Make - GNU Project - Free Software Foundation") tool - `make`
    - [GCC](https://gcc.gnu.org/ "GCC, the GNU Compiler Collection - GNU Project") compiler - `gcc`
@@ -60,10 +50,13 @@ Minesweeper-TUI is a terminal-based [Minesweeper](https://en.wikipedia.org/wiki/
 ### Optional
 
 * Save the alias `mines` with
-  ``` bash
+  ```bash
   ./alias.sh
   ```
-  and run it as a command from any folder
+* Run the game as a command from any folder
+  ```console
+  $ mines
+  ```
 
 ## Gameplay
 
