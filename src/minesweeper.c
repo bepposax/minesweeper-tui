@@ -98,15 +98,17 @@ static void init_test_board();
 static void place_mine(int row, int col);
 #endif
 
-int game_loop()
+int game_loop(board_t *board)
 {
+    if (!board) return 0;
+
     int ch = 0, row, col;
     bool restart = false;
 
     timer_reset();
     do
     {
-        goal = board.rows * board.cols - (mines_left = board.mines);
+        goal = board->rows * board->cols - (mines_left = board->mines);
         uncovered_cells = 0;
         moves = 0;
         game_over = false;
@@ -130,11 +132,11 @@ int game_loop()
                         col /= 2;
                     else
                         continue;
-                    if (row >= 0 && row < board.rows && col >= 0 && col < board.cols)
+                    if (row >= 0 && row < board->rows && col >= 0 && col < board->cols)
                         if (event.bstate & (BUTTON1_PRESSED | BUTTON2_PRESSED | BUTTON3_PRESSED))
                         {
                             // cell pressed "animation"
-                            if (board.cells[row][col].state == UNDISCOVERED)
+                            if (board->cells[row][col].state == UNDISCOVERED)
                                 mvprintw(event.y, event.x, CELL_M);
                             if ((ch = getch()) == KEY_MOUSE)
                             {
@@ -180,13 +182,13 @@ int game_loop()
             {
                 restart = true;
                 uncovered_cells = moves = 0;
-                mines_left = board.mines;
+                mines_left = board->mines;
                 reset_board();
                 strfree();
                 hist_free();
                 timer_stop();
                 timer_reset();
-#ifdef TEST
+                #ifdef TEST
                 init_test_board();
 #endif
                 print_board(false);
