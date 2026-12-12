@@ -9,10 +9,8 @@
 <img src="https://img.shields.io/github/languages/top/bepposax/minesweeper-tui" alt="Language">
 </p>
 
-<p align=center>
 <img src="https://github.com/user-attachments/assets/06e40d84-5147-4fb6-85cf-143da5470c36" alt="menu" style="max-height:333; width:auto;">&emsp;
 <img src="https://github.com/user-attachments/assets/c2f42ab5-c1b6-4b62-841c-4c2751e78a5c" alt="game" style="max-height:333; width:auto;">
-</p>
 
 ## Play
 1. Download the executable from the [latest release](https://github.com/bepposax/minesweeper-tui/releases/latest) page
