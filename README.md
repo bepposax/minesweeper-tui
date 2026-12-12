@@ -1,9 +1,18 @@
-# Minesweeper-TUI
+<h1 align=center>Minesweeper-TUI</h1>
+<p align=center>Terminal-based <a href="https://en.wikipedia.org/wiki/Minesweeper_(video_game)" title="Minesweeper (video game) - Wikipedia">Minesweeper</a> in C with ncurses, mouse support and move replay.</p>
 
-Minesweeper-TUI is a terminal-based [Minesweeper](https://en.wikipedia.org/wiki/Minesweeper_(video_game) "Minesweeper (video game) - Wikipedia") in C with ncurses, mouse support and move replay.
+<p align=center>
+<a href="https://github.com/bepposax/minesweeper-tui/releases/latest"><img src="https://img.shields.io/github/v/release/bepposax/minesweeper-tui" alt="Release"></a>
+<a href="https://github.com/bepposax/minesweeper-tui/releases"><img src="https://img.shields.io/github/downloads/bepposax/minesweeper-tui/total" alt="Downloads"></a>
+<a href="https://github.com/bepposax/minesweeper-tui/stargazers"><img src="https://img.shields.io/github/stars/bepposax/minesweeper-tui" alt="Stars"></a>
+<a href="https://github.com/bepposax/minesweeper-tui/commits"><img src="https://img.shields.io/github/last-commit/bepposax/minesweeper-tui" alt="Last commit"></a>
+<img src="https://img.shields.io/github/languages/top/bepposax/minesweeper-tui" alt="Language">
+</p>
 
+<p align=center>
 <img src="https://github.com/user-attachments/assets/06e40d84-5147-4fb6-85cf-143da5470c36" alt="menu" style="max-height:333; width:auto;">&emsp;
 <img src="https://github.com/user-attachments/assets/c2f42ab5-c1b6-4b62-841c-4c2751e78a5c" alt="game" style="max-height:333; width:auto;">
+</p>
 
 ## Play
 1. Download the executable from the [latest release](https://github.com/bepposax/minesweeper-tui/releases/latest) page
