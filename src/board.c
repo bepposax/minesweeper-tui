@@ -145,7 +145,7 @@ static int customize(char *prompt)
                 limit = LINES - 5;
                 break;
             case 'W':
-                limit = COLS / 2 - 2;
+                limit = (COLS - 1) / 2 - 1;
                 break;
             default:
                 limit = board.rows * board.cols;
