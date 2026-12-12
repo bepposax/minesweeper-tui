@@ -20,20 +20,11 @@ static void sig_handler(int signo);
 
 int main(void)
 {
-    int diff, choice;
-
     signals_init();
     ncurses_init();
-    do
-    {
-        choice = 0;
-        if ((diff = select_diff()))
-        {
-            create_board(diff);
-            choice = game_loop();
-            free_board();
-        }
-    } while (choice == 'n');
+    
+    while(game_loop(create_board(select_diff())) == 'n')
+        free_board();
 
     return 0;
 }

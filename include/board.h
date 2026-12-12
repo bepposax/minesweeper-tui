@@ -49,8 +49,9 @@ extern board_t board;
 /**
  * @brief creates the game board
  * @param diff the difficulty chosen by the user
+ * @return a pointer to the game board
  */
-void create_board(int diff);
+board_t *create_board(int diff);
 
 /**
  * @brief resets the board to its initial state

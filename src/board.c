@@ -80,11 +80,13 @@ static int customize(char *prompt);
  */
 static int cmvprintw(int color, int row, int col, const char *str, ...);
 
-void create_board(int diff)
+board_t *create_board(int diff)
 {
 #ifndef TEST
     switch (diff)
     {
+        case 0:
+            return NULL;
         case 1:
             board.rows = board.cols = 9;
             board.mines = 10;
@@ -126,6 +128,8 @@ void create_board(int diff)
     for (int i = 0; i < board.rows; i++)
         if (!(board.cells[i] = (cell_t *)calloc(board.cols, sizeof(cell_t))))
             REPORT_AND_EXIT("Failed to allocate memory");
+
+    return &board;
 }
 
 static int customize(char *prompt)
