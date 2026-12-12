@@ -180,15 +180,18 @@ int game_loop(board_t *board)
             }
             else if (ch == 'r')
             {
-                restart = true;
-                uncovered_cells = moves = 0;
-                mines_left = board->mines;
-                reset_board();
+                if (moves)
+                {
+                    restart = true;
+                    reset_board();
+                    timer_stop();
+                    timer_reset();
+                    uncovered_cells = moves = 0;
+                    mines_left = board->mines;
+                }
                 strfree();
                 hist_free();
-                timer_stop();
-                timer_reset();
-                #ifdef TEST
+#ifdef TEST
                 init_test_board();
 #endif
                 print_board(false);
